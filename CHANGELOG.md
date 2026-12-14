@@ -32,6 +32,25 @@ A versão sobe no mesmo PR que muda o núcleo, com a entrada aqui. O teste
 
 ## [Não publicado]
 
+## [1.5.0] — 2026-12-14
+
+### Adicionado
+
+- `computeIrpfm`, `calcSalarioAnual`, `calcExclusivo` e os tipos `CalcParams` e
+  `CalcResult`, em `/fiscal`: o IRPFM apurado no ano. Moravam no IRPFM-2027; o
+  IRPF-calc passou a precisar deles para mostrar o imposto mínimo.
+- `simularPgbl` e `cargaTotal`, em `/fiscal`: quanto aportar no PGBL e quanto da
+  economia do IRPF volta como IRPFM, ou como restituição menor do IRRF de
+  dividendos. Uma conta só para os dois apps.
+
+### Corrigido
+
+- O terço de férias entra no ajuste anual como rendimento tributável; só o 13º
+  é tributação exclusiva. Antes as férias saíam da base do ajuste, do teto do
+  PGBL e do desconto simplificado, e o IR delas contava como definitivo no
+  IRPFM. O INSS deduzido passa a contar o mês de férias com o terço
+  (`inssNoAjuste`).
+
 ## [1.4.0] — 2026-09-30
 
 O imposto — o retido na fonte e o do ajuste anual — deixa de passar por
